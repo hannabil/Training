@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PACER B2B Sales Training — Value Proposition & Messaging</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue-50:#E6F1FB; --blue-100:#B5D4F4; --blue-200:#85B7EB;
+    --blue-600:#185FA5; --blue-800:#0C447C; --blue-900:#042C53;
+    --green-50:#E1F5EE; --green-600:#0F6E56; --green-800:#085041;
+    --amber-50:#FAEEDA; --amber-600:#854F0B; --amber-800:#633806;
+    --coral-50:#FAECE7; --coral-600:#993C1D; --coral-800:#712B13;
+    --purple-50:#EEEDFE; --purple-600:#534AB7; --purple-800:#3C3489;
+    --gray-50:#F1EFE8; --gray-100:#D3D1C7; --gray-200:#B4B2A9;
+    --gray-400:#888780; --gray-600:#5F5E5A; --gray-800:#444441;
+    --text-primary:#1a1a18; --text-secondary:#5F5E5A; --text-tertiary:#888780;
+    --bg-primary:#ffffff; --bg-secondary:#F8F7F3; --bg-tertiary:#F1EFE8;
+    --border-light:rgba(0,0,0,0.08); --border-med:rgba(0,0,0,0.12);
+    --border-strong:rgba(0,0,0,0.18);
+    --radius-sm:6px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md:0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 860px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .header {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .header-icon {
+    width: 52px; height: 52px;
+    background: var(--blue-50);
+    border-radius: var(--radius-lg);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 24px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--blue-600);
+    color: var(--blue-100);
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .header h1 { font-size: 22px; font-weight: 600; line-height: 1.25; color: var(--text-primary); }
+  .header p { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+  /* ── Progress ── */
+  .progress-wrap { margin-bottom: 1.25rem; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--text-tertiary);
+    margin-bottom: 6px;
+  }
+  .progress-bar { height: 4px; background: var(--bg-secondary); border-radius: 99px; overflow: hidden; border: 1px solid var(--border-light); }
+  .progress-fill { height: 100%; background: var(--blue-600); border-radius: 99px; transition: width 0.35s ease; }
+
+  /* ── Tab Navigation ── */
+  .tab-nav {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+  .tab-btn {
+    border: 1px solid var(--border-med);
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: 9px 16px;
+    cursor: pointer;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .tab-btn.active { border-color: var(--blue-600); color: var(--blue-600); background: var(--blue-50); }
+  .tab-dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ── Panels ── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .panel-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: 1.75rem 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── Section Header ── */
+  .section-header {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .section-icon {
+    width: 44px; height: 44px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 20px;
+  }
+  .section-title { font-size: 17px; font-weight: 600; color: var(--text-primary); }
+  .section-sub { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 13px; font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .card-title-icon { font-size: 16px; }
+
+  /* ── Step Lists ── */
+  .step-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .step-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--blue-50); color: var(--blue-600);
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  strong.inline { color: var(--text-primary); }
+
+  /* ── Grids ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  /* ── Stakeholder Cards ── */
+  .s-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+  .s-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; margin-bottom: 8px;
+  }
+  .s-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .s-role { font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; }
+  .s-concern { font-size: 11px; color: var(--text-secondary); line-height: 1.5; }
+  .tag {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 99px; margin-top: 6px;
+  }
+
+  /* ── Tables ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th {
+    text-align: left; font-weight: 600; font-size: 11px;
+    color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 8px 10px; border-bottom: 1px solid var(--border-med);
+    background: var(--bg-secondary);
+  }
+  .data-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  .data-table th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+  .data-table td {
+    padding: 9px 10px; color: var(--text-primary);
+    border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.55;
+  }
+  .data-table td:first-child { font-weight: 600; }
+  .data-table tr:last-child td { border-bottom: none; }
+
+  /* ── Analogy ── */
+  .analogy-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .analogy-side { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1rem; background: var(--bg-primary); }
+  .analogy-label { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .analogy-text { font-size: 13px; color: var(--text-primary); line-height: 1.6; }
+  .msg-box {
+    background: var(--bg-tertiary); border-radius: var(--radius-md);
+    padding: 8px 10px; font-size: 12px; color: var(--text-secondary);
+    line-height: 1.65; font-style: italic; margin-top: 8px; border: 1px solid var(--border-light);
+  }
+  .msg-label { font-size: 10px; font-weight: 700; color: var(--text-secondary); margin-top:8px; margin-bottom: 4px; }
+
+  /* ── Concept Row ── */
+  .concept-row { display: flex; gap: 14px; margin-bottom: 1.1rem; }
+  .concept-num { font-size: 32px; font-weight: 700; color: var(--blue-100); line-height: 1; margin-top: 2px; min-width: 40px; }
+  .concept-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .concept-text { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── Case Studies ── */
+  .case-study {
+    border-left: 3px solid var(--blue-600);
+    background: var(--blue-50);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 1rem 1.1rem; margin-bottom: 1rem;
+  }
+  .cs-label { font-size: 10px; font-weight: 700; color: var(--blue-600); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
+  .cs-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .cs-body { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+  .cs-result {
+    display: inline-block; margin-top: 8px;
+    background: var(--blue-600); color: var(--blue-50);
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 99px;
+  }
+
+  /* ── Stat Grid ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+  .stat-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1rem; text-align: center;
+  }
+  .stat-val { font-size: 26px; font-weight: 700; color: var(--text-primary); line-height: 1.1; }
+  .stat-label { font-size: 11px; color: var(--text-secondary); margin-top: 4px; line-height: 1.45; }
+
+  /* ── Flash Cards ── */
+  .flash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flash {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1rem; cursor: pointer;
+    transition: all 0.15s; box-shadow: var(--shadow-sm);
+  }
+  .flash:hover { background: var(--bg-secondary); border-color: var(--border-med); }
+  .flash-q { font-size: 12px; color: var(--text-primary); font-weight: 500; margin-bottom: 6px; line-height: 1.5; }
+  .flash-a {
+    display: none; font-size: 12px; color: var(--text-secondary); line-height: 1.6;
+    padding-top: 8px; border-top: 1px solid var(--border-light); margin-top: 2px;
+  }
+  .flash-a.show { display: block; }
+  .flash-hint { font-size: 10px; color: var(--text-tertiary); }
+
+  /* ─────────────────────────────────────────
+     WORKSHEET STYLES
+  ───────────────────────────────────────── */
+  .worksheet {
+    border: 2px solid var(--blue-100);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-top: 1.25rem;
+  }
+  .worksheet-header {
+    background: var(--blue-600);
+    padding: 1.1rem 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .worksheet-header-icon {
+    width: 36px; height: 36px; border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .worksheet-header h3 { font-size: 15px; font-weight: 600; color: #fff; }
+  .worksheet-header p { font-size: 12px; color: var(--blue-100); margin-top: 2px; }
+
+  .ws-body { background: var(--bg-primary); padding: 1.5rem; }
+
+  /* WS Step indicator */
+  .ws-steps {
+    display: flex; gap: 0; margin-bottom: 1.75rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .ws-step {
+    flex: 1; padding: 10px 8px; text-align: center;
+    font-size: 11px; font-weight: 600; color: var(--text-tertiary);
+    background: var(--bg-secondary); border-right: 1px solid var(--border-light);
+    transition: all 0.2s;
+  }
+  .ws-step:last-child { border-right: none; }
+  .ws-step.done { background: var(--green-50); color: var(--green-600); }
+  .ws-step.active { background: var(--blue-600); color: #fff; }
+  .ws-step-num { font-size: 16px; font-weight: 700; display: block; margin-bottom: 1px; }
+
+  /* WS Screens */
+  .ws-screen { display: none; }
+  .ws-screen.active { display: block; }
+
+  .ws-label {
+    font-size: 11px; font-weight: 700; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 6px; display: block;
+  }
+  .ws-sublabel { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.5; }
+
+  /* Stakeholder picker */
+  .sh-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  .sh-option {
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--bg-primary);
+    text-align: left;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .sh-option:hover { border-color: var(--blue-200); background: var(--blue-50); }
+  .sh-option.selected { border-color: var(--blue-600); background: var(--blue-50); }
+  .sh-opt-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .sh-opt-name { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+  .sh-opt-role { font-size: 11px; color: var(--text-secondary); }
+  .sh-opt-kpi { font-size: 11px; color: var(--text-tertiary); margin-top: 3px; }
+
+  /* Pain selector */
+  .pain-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.25rem; }
+  .pain-option {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 13px; color: var(--text-primary);
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg-primary);
+  }
+  .pain-option:hover { border-color: var(--blue-200); background: var(--blue-50); }
+  .pain-option.selected { border-color: var(--blue-600); background: var(--blue-50); color: var(--blue-800); }
+  .pain-radio {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--border-med); flex-shrink: 0; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pain-option.selected .pain-radio { border-color: var(--blue-600); background: var(--blue-600); }
+  .pain-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; display: none; }
+  .pain-option.selected .pain-dot { display: block; }
+  .pain-text { font-size: 13px; flex: 1; line-height: 1.4; }
+
+  /* Message Builder */
+  .msg-builder { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.25rem; }
+  .field-group {}
+  .field-label {
+    font-size: 11px; font-weight: 700; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
+  }
+  .field-tip {
+    font-size: 11px; color: var(--text-tertiary);
+    font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0;
+  }
+  .field-input, .field-select, .field-textarea {
+    width: 100%; padding: 9px 12px;
+    border: 1px solid var(--border-med);
+    border-radius: var(--radius-md);
+    font-size: 13px; font-family: var(--font);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .field-input:focus, .field-select:focus, .field-textarea:focus {
+    border-color: var(--blue-600);
+    box-shadow: 0 0 0 3px rgba(24,95,165,0.1);
+  }
+  .field-textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+  .field-hint {
+    font-size: 11px; color: var(--text-tertiary); margin-top: 4px;
+    padding: 5px 8px; background: var(--bg-secondary);
+    border-radius: var(--radius-sm); border: 1px solid var(--border-light);
+    display: flex; gap: 5px; align-items: flex-start; line-height: 1.5;
+  }
+  .hint-icon { flex-shrink: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* Output / Preview */
+  .output-box {
+    background: linear-gradient(135deg, var(--blue-50) 0%, #fff 100%);
+    border: 2px solid var(--blue-100);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .output-badge {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    background: var(--blue-600); color: var(--blue-50);
+    padding: 3px 9px; border-radius: 99px; letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .output-headline {
+    font-size: 16px; font-weight: 600; color: var(--text-primary);
+    line-height: 1.45; margin-bottom: 12px;
+    border-left: 3px solid var(--blue-600); padding-left: 12px;
+  }
+  .output-section { margin-bottom: 10px; }
+  .output-section-label {
+    font-size: 10px; font-weight: 700; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;
+  }
+  .output-section-text { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .output-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .output-tag {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 99px; background: var(--blue-50);
+    color: var(--blue-800); border: 1px solid var(--blue-100);
+  }
+
+  .reflection-box {
+    background: var(--amber-50); border: 1px solid rgba(133,79,11,0.15);
+    border-radius: var(--radius-md); padding: 1rem 1.1rem; margin-bottom: 1.25rem;
+  }
+  .reflection-label {
+    font-size: 11px; font-weight: 700; color: var(--amber-600);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .reflection-text { font-size: 12px; color: var(--amber-800); line-height: 1.65; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 18px; border-radius: var(--radius-md);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    border: none; font-family: var(--font); transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--blue-600); color: #fff;
+  }
+  .btn-primary:hover { background: var(--blue-800); }
+  .btn-primary:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; }
+  .btn-secondary {
+    background: var(--bg-secondary); color: var(--text-primary);
+    border: 1px solid var(--border-med);
+  }
+  .btn-secondary:hover { background: var(--bg-tertiary); }
+  .btn-ghost {
+    background: transparent; color: var(--blue-600);
+    border: 1px solid var(--blue-100);
+  }
+  .btn-ghost:hover { background: var(--blue-50); }
+  .btn-success {
+    background: var(--green-600); color: #fff;
+  }
+  .btn-success:hover { background: var(--green-800); }
+  .btn-row { display: flex; gap: 8px; align-items: center; }
+
+  /* Copy toast */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--text-primary); color: #fff;
+    padding: 10px 16px; border-radius: var(--radius-md);
+    font-size: 13px; font-weight: 500;
+    opacity: 0; transform: translateY(8px);
+    transition: all 0.25s; pointer-events: none;
+    box-shadow: var(--shadow-md);
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Print */
+  .print-divider { border: none; border-top: 1px solid var(--border-light); margin: 1.25rem 0; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .tab-nav, .progress-wrap { display: none !important; }
+    .panel { display: block !important; margin-bottom: 2rem; }
+    .panel-card { box-shadow: none; border: 1px solid #ddd; }
+    .worksheet { break-inside: avoid; }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .analogy-pair, .stat-grid, .flash-grid, .sh-picker, .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">🏠</div>
+    <div>
+      <span class="header-badge">B2B Sales Training · Home Appliances</span>
+      <h1>Value Proposition &amp; Messaging</h1>
+      <p>Crafting compelling, tailored messages that articulate ROI to every stakeholder in a buying committee — using the PACER model.</p>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="prog-label">Module 1 of 5 — Procedural</span>
+      <span id="prog-pct">20%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:20%"></div></div>
+  </div>
+
+  <!-- Tab Nav -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" onclick="showTab('P',this)" role="tab" aria-selected="true">
+      <span class="tab-dot" style="background:var(--blue-50);color:var(--blue-600)">P</span> Procedural
+    </button>
+    <button class="tab-btn" onclick="showTab('A',this)" role="tab">
+      <span class="tab-dot" style="background:var(--green-50);color:var(--green-600)">A</span> Analogous
+    </button>
+    <button class="tab-btn" onclick="showTab('C',this)" role="tab">
+      <span class="tab-dot" style="background:var(--amber-50);color:var(--amber-600)">C</span> Conceptual
+    </button>
+    <button class="tab-btn" onclick="showTab('E',this)" role="tab">
+      <span class="tab-dot" style="background:var(--coral-50);color:var(--coral-600)">E</span> Evidence
+    </button>
+    <button class="tab-btn" onclick="showTab('R',this)" role="tab">
+      <span class="tab-dot" style="background:var(--purple-50);color:var(--purple-600)">R</span> Reference
+    </button>
+  </nav>
+
+  <!-- ══ PANEL P ══ -->
+  <div class="panel active" id="panel-P">
+    <div class="panel-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--blue-50)">✅</div>
+        <div>
+          <div class="section-title">Procedural — How to craft tailored value messages</div>
+          <div class="section-sub">Step-by-step skills to build ROI messaging for each buying committee role</div>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">👥</span> Step 1 — Map the buying committee</div>
+        <ul class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span>Identify all stakeholders: procurement officer, CFO/finance, facilities or operations manager, and end user (e.g. hotel housekeeping supervisor).</span></li>
+          <li class="step-item"><span class="step-num">2</span><span>For each role, document their primary KPI — what they are measured on and what keeps them up at night.</span></li>
+          <li class="step-item"><span class="step-num">3</span><span>Note their level of technical knowledge and which objections they are most likely to raise.</span></li>
+        </ul>
+      </div>
+
+      <!-- Stakeholder Cards -->
+      <div class="grid-3" style="margin-bottom:1rem">
+        <div class="s-card">
+          <div class="s-avatar" style="background:var(--blue-50);color:var(--blue-600)">CFO</div>
+          <div class="s-name">Chief Financial Officer</div>
+          <div class="s-role">Budget approver</div>
+          <div class="s-concern">Wants TCO reduction, payback period, and budget certainty.</div>
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-800)">ROI-focused</span>
+        </div>
+        <div class="s-card">
+          <div class="s-avatar" style="background:var(--green-50);color:var(--green-600)">OPS</div>
+          <div class="s-name">Operations / Facilities</div>
+          <div class="s-role">Day-to-day owner</div>
+          <div class="s-concern">Cares about uptime, ease of maintenance, and reduced service calls.</div>
+          <span class="tag" style="background:var(--green-50);color:var(--green-800)">Reliability-focused</span>
+        </div>
+        <div class="s-card">
+          <div class="s-avatar" style="background:var(--amber-50);color:var(--amber-600)">PRO</div>
+          <div class="s-name">Procurement Officer</div>
+          <div class="s-role">Process controller</div>
+          <div class="s-concern">Needs compliance, warranty terms, vendor reliability, and clear specs.</div>
+          <span class="tag" style="background:var(--amber-50);color:var(--amber-800)">Compliance-focused</span>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">🔍</span> Step 2 — Diagnose before you prescribe</div>
+        <ul class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span>Ask discovery questions specific to each stakeholder before presenting a single product feature.</span></li>
+          <li class="step-item"><span class="step-num">2</span><span>Use the <strong class="inline">3-Pain Framework</strong>: financial pain (cost), operational pain (friction), and reputational pain (brand / compliance risk).</span></li>
+          <li class="step-item"><span class="step-num">3</span><span>Record responses and cross-reference — a CFO's cost concern and an ops manager's maintenance complaint are often the same root problem.</span></li>
+        </ul>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">💰</span> Step 3 — Build the ROI message per stakeholder</div>
+        <ul class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span>Lead with their metric: for CFO use payback period and energy savings in $; for Ops use MTBF and service ticket reduction.</span></li>
+          <li class="step-item"><span class="step-num">2</span><span>Anchor every claim to a number. Vague claims lose to specific claims — "reduces energy consumption 32%, saving $18,000 annually across 50 units."</span></li>
+          <li class="step-item"><span class="step-num">3</span><span>Use a single compelling headline per stakeholder, then support with a maximum of three proof points.</span></li>
+        </ul>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">🔄</span> Step 4 — Practice &amp; iterate</div>
+        <ul class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span>Role-play the pitch in pairs: one rep plays the CFO, the other delivers the financial ROI message in under 90 seconds.</span></li>
+          <li class="step-item"><span class="step-num">2</span><span>Switch roles and repeat for the Operations Manager persona.</span></li>
+          <li class="step-item"><span class="step-num">3</span><span>Debrief: identify which metrics landed, which felt vague, and refine the message together.</span></li>
+        </ul>
+      </div>
+
+      <!-- ══ WORKSHEET ══ -->
+      <div class="worksheet">
+        <div class="worksheet-header">
+          <div class="worksheet-header-icon">✏️</div>
+          <div>
+            <h3>Guided Practice Worksheet — Craft Your Tailored Value Message</h3>
+            <p>Apply what you've learned. Build a real message for a real stakeholder — step by step.</p>
+          </div>
+        </div>
+
+        <div class="ws-body">
+
+          <!-- Step indicators -->
+          <div class="ws-steps">
+            <div class="ws-step active" id="ws-step-1"><span class="ws-step-num">1</span>Choose stakeholder</div>
+            <div class="ws-step" id="ws-step-2"><span class="ws-step-num">2</span>Identify pain</div>
+            <div class="ws-step" id="ws-step-3"><span class="ws-step-num">3</span>Build message</div>
+            <div class="ws-step" id="ws-step-4"><span class="ws-step-num">4</span>Review &amp; reflect</div>
+          </div>
+
+          <!-- ── SCREEN 1: Choose Stakeholder ── -->
+          <div class="ws-screen active" id="ws-s1">
+            <span class="ws-label">Who are you crafting this message for?</span>
+            <p class="ws-sublabel">Select the buying committee role you are most likely to face in your next deal. You will build a tailored value message for that person.</p>
+            <div class="sh-picker">
+              <button class="sh-option" onclick="selectStakeholder('cfo', this)">
+                <div class="sh-opt-avatar" style="background:var(--blue-50);color:var(--blue-600)">CFO</div>
+                <div>
+                  <div class="sh-opt-name">Chief Financial Officer</div>
+                  <div class="sh-opt-role">Budget approver · strategic decision-maker</div>
+                  <div class="sh-opt-kpi">📊 KPI: EBITDA, TCO, payback period</div>
+                </div>
+              </button>
+              <button class="sh-option" onclick="selectStakeholder('ops', this)">
+                <div class="sh-opt-avatar" style="background:var(--green-50);color:var(--green-600)">OPS</div>
+                <div>
+                  <div class="sh-opt-name">Operations / Facilities Manager</div>
+                  <div class="sh-opt-role">Day-to-day owner · technical evaluator</div>
+                  <div class="sh-opt-kpi">🔧 KPI: Uptime %, service ticket volume</div>
+                </div>
+              </button>
+              <button class="sh-option" onclick="selectStakeholder('proc', this)">
+                <div class="sh-opt-avatar" style="background:var(--amber-50);color:var(--amber-600)">PRO</div>
+                <div>
+                  <div class="sh-opt-name">Procurement Officer</div>
+                  <div class="sh-opt-role">Process gatekeeper · risk manager</div>
+                  <div class="sh-opt-kpi">📋 KPI: Compliance, SLA adherence, vendor risk</div>
+                </div>
+              </button>
+              <button class="sh-option" onclick="selectStakeholder('esg', this)">
+                <div class="sh-opt-avatar" style="background:var(--green-50);color:var(--green-600)">ESG</div>
+                <div>
+                  <div class="sh-opt-name">Sustainability / ESG Lead</div>
+                  <div class="sh-opt-role">Compliance champion · reputation guardian</div>
+                  <div class="sh-opt-kpi">🌱 KPI: Scope 2 emissions, energy rating, ESG score</div>
+                </div>
+              </button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-s1-next" onclick="goToScreen(2)" disabled>Next → Identify Pain</button>
+            </div>
+          </div>
+
+          <!-- ── SCREEN 2: Identify Pain ── -->
+          <div class="ws-screen" id="ws-s2">
+            <span class="ws-label" id="s2-label">Select the primary pain point for this stakeholder</span>
+            <p class="ws-sublabel" id="s2-sub">Based on your discovery conversation, which issue is this person most focused on right now?</p>
+            <div class="pain-list" id="pain-list"></div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="goToScreen(1)">← Back</button>
+              <button class="btn btn-primary" id="btn-s2-next" onclick="goToScreen(3)" disabled>Next → Build Message</button>
+            </div>
+          </div>
+
+          <!-- ── SCREEN 3: Build Message ── -->
+          <div class="ws-screen" id="ws-s3">
+            <span class="ws-label">Complete the value message template</span>
+            <p class="ws-sublabel">Fill in each field. The prompts and examples adapt to the stakeholder and pain you selected.</p>
+
+            <div class="msg-builder">
+              <!-- Product/Solution -->
+              <div class="field-group">
+                <label class="field-label" for="f-product">
+                  Appliance / solution you are selling
+                  <span class="field-tip">— be specific</span>
+                </label>
+                <input class="field-input" id="f-product" type="text" placeholder="e.g. ProWash 9000 commercial laundry washer" oninput="updatePreview()">
+                <div class="field-hint"><span class="hint-icon">💡</span> Name the product model and its category. Avoid generic terms like "our product."</div>
+              </div>
+
+              <!-- Key Outcome -->
+              <div class="field-group">
+                <label class="field-label" for="f-outcome">
+                  Primary business outcome for this stakeholder
+                  <span class="field-tip">— role-specific result, not a feature</span>
+                </label>
+                <input class="field-input" id="f-outcome" type="text" placeholder="" oninput="updatePreview()">
+                <div class="field-hint" id="hint-outcome"><span class="hint-icon">💡</span> Loading...</div>
+              </div>
+
+              <div class="field-row">
+                <!-- Metric -->
+                <div class="field-group">
+                  <label class="field-label" for="f-metric">
+                    Quantified metric
+                    <span class="field-tip">— use a number</span>
+                  </label>
+                  <input class="field-input" id="f-metric" type="text" placeholder="" oninput="updatePreview()">
+                  <div class="field-hint" id="hint-metric"><span class="hint-icon">💡</span> Loading...</div>
+                </div>
+                <!-- Time frame -->
+                <div class="field-group">
+                  <label class="field-label" for="f-timeframe">
+                    Time frame
+                    <span class="field-tip">— match their horizon</span>
+                  </label>
+                  <select class="field-select" id="f-timeframe" onchange="updatePreview()">
+                    <option value="">Select time frame…</option>
+                    <option value="within 12 months">within 12 months</option>
+                    <option value="by year 2">by year 2</option>
+                    <option value="over 3 years">over 3 years</option>
+                    <option value="over 5 years">over 5 years</option>
+                    <option value="from day one">from day one</option>
+                    <option value="per quarter">per quarter</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Proof point -->
+              <div class="field-group">
+                <label class="field-label" for="f-proof">
+                  One proof point (evidence or reference)
+                  <span class="field-tip">— case study, data, or certification</span>
+                </label>
+                <input class="field-input" id="f-proof" type="text" placeholder="e.g. Proven across 4 hotel chains in Southeast Asia with zero unplanned downtime in 18 months" oninput="updatePreview()">
+              </div>
+
+              <!-- Optional objection -->
+              <div class="field-group">
+                <label class="field-label" for="f-objection">
+                  Anticipated objection from this stakeholder
+                  <span class="field-tip">— and your planned response</span>
+                </label>
+                <textarea class="field-textarea" id="f-objection" placeholder="" oninput="updatePreview()"></textarea>
+                <div class="field-hint" id="hint-objection"><span class="hint-icon">💡</span> Loading...</div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="goToScreen(2)">← Back</button>
+              <button class="btn btn-primary" onclick="goToScreen(4)">Generate My Message →</button>
+            </div>
+          </div>
+
+          <!-- ── SCREEN 4: Review & Reflect ── -->
+          <div class="ws-screen" id="ws-s4">
+            <span class="ws-label">Your tailored value message</span>
+            <p class="ws-sublabel">Review the message you built. Use it as a script for your next role-play or real conversation.</p>
+
+            <div class="output-box" id="output-box">
+              <div class="output-badge" id="out-badge">For: —</div>
+              <div class="output-headline" id="out-headline">Complete the form to generate your message.</div>
+              <div class="output-section">
+                <div class="output-section-label">Outcome</div>
+                <div class="output-section-text" id="out-outcome">—</div>
+              </div>
+              <div class="output-section">
+                <div class="output-section-label">Proof point</div>
+                <div class="output-section-text" id="out-proof">—</div>
+              </div>
+              <div class="output-section">
+                <div class="output-section-label">Anticipated objection &amp; response</div>
+                <div class="output-section-text" id="out-objection">—</div>
+              </div>
+              <div class="output-tags" id="out-tags"></div>
+            </div>
+
+            <div class="reflection-box">
+              <div class="reflection-label">✍️ Reflection prompts — debrief after role-play</div>
+              <div class="reflection-text">
+                <strong>1.</strong> Which part of your message generated the most engagement or questions?<br>
+                <strong>2.</strong> Did your metric feel credible or did the stakeholder push back? What would make it stronger?<br>
+                <strong>3.</strong> Did you handle the anticipated objection confidently? How would you refine your response?<br>
+                <strong>4.</strong> What one thing would you change before using this message in a real deal?
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="goToScreen(3)">← Edit Message</button>
+              <button class="btn btn-ghost" onclick="copyMessage()">📋 Copy Message</button>
+              <button class="btn btn-success" onclick="resetWorksheet()">↺ Practice Again</button>
+            </div>
+          </div>
+
+        </div><!-- /ws-body -->
+      </div><!-- /worksheet -->
+
+    </div><!-- /panel-card -->
+  </div><!-- /panel-P -->
+
+
+  <!-- ══ PANEL A ══ -->
+  <div class="panel" id="panel-A">
+    <div class="panel-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--green-50)">🔄</div>
+        <div>
+          <div class="section-title">Analogous — Compare to understand deeply</div>
+          <div class="section-sub">Link new B2B messaging skills to concepts you already know well</div>
+        </div>
+      </div>
+
+      <div class="analogy-pair">
+        <div class="analogy-side">
+          <div class="analogy-label" style="color:var(--green-600)">New concept</div>
+          <div class="analogy-text">Tailoring a home appliance value proposition to a CFO vs. an Operations Manager within the same company.</div>
+        </div>
+        <div class="analogy-side">
+          <div class="analogy-label" style="color:var(--amber-600)">Familiar analogy</div>
+          <div class="analogy-text"><strong>A doctor who speaks differently to a patient vs. a hospital administrator.</strong> Same diagnosis; completely different language, priorities, and metrics shared.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">🩺</span> The Doctor analogy — same product, different audiences</div>
+        <div class="analogy-pair" style="margin-top:8px;margin-bottom:0">
+          <div class="analogy-side">
+            <div class="analogy-label" style="color:var(--blue-600)">To the patient (end user)</div>
+            <div class="analogy-text" style="font-size:12px">"This treatment will reduce your pain and get you back to normal faster."</div>
+            <div class="msg-label">Your equivalent</div>
+            <div class="msg-box">"This commercial washer cuts a 30-minute cycle to 18 minutes — your housekeeping team finishes floors 40% faster."</div>
+          </div>
+          <div class="analogy-side">
+            <div class="analogy-label" style="color:var(--amber-600)">To the administrator (CFO)</div>
+            <div class="analogy-text" style="font-size:12px">"This protocol reduces average patient stay by 1.2 days, freeing 600 beds annually."</div>
+            <div class="msg-label">Your equivalent</div>
+            <div class="msg-box">"Across your 12 properties, these units project a 28-month payback and $240K in cumulative energy savings by year three."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">🌐</span> The Translator analogy — same truth, different languages</div>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.65;margin-bottom:12px">A UN interpreter conveys the same speech to French, Arabic, and Mandarin speakers. The meaning does not change — only the words and cultural framing do. Your value proposition is the same truth: <em>our appliances cost less to run and last longer.</em> A CFO hears it as IRR. An ops manager hears it as fewer service calls. A procurement officer hears it as an SLA guarantee.</p>
+        <div class="grid-3">
+          <div style="background:var(--blue-50);border-radius:var(--radius-md);padding:0.85rem;text-align:center">
+            <div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:4px">CFO language</div>
+            <div style="font-size:11px;color:var(--blue-600)">"28-month payback, 22% TCO reduction"</div>
+          </div>
+          <div style="background:var(--green-50);border-radius:var(--radius-md);padding:0.85rem;text-align:center">
+            <div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:4px">Ops language</div>
+            <div style="font-size:11px;color:var(--green-600)">"60% fewer service tickets, 5-year parts warranty"</div>
+          </div>
+          <div style="background:var(--amber-50);border-radius:var(--radius-md);padding:0.85rem;text-align:center">
+            <div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:4px">Procurement language</div>
+            <div style="font-size:11px;color:var(--amber-600)">"ISO-certified, 48hr parts SLA, ESG compliance"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">🛠️</span> The Swiss Army Knife analogy — one product, multiple entry points</div>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.65">A Swiss Army Knife is the same object whether you show the scissors to a crafter, the blade to a camper, or the screwdriver to an engineer. Each person values it for a different tool. Your commercial refrigeration unit is the same appliance — but you lead with energy star certification for the sustainability officer, lead-time reliability for procurement, and consistent temperature logs for a food safety auditor.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL C ══ -->
+  <div class="panel" id="panel-C">
+    <div class="panel-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--amber-50)">💡</div>
+        <div>
+          <div class="section-title">Conceptual — The why behind tailored messaging</div>
+          <div class="section-sub">Big-picture principles that govern how buying committees make decisions</div>
+        </div>
+      </div>
+
+      <div class="concept-row">
+        <div class="concept-num">01</div>
+        <div>
+          <div class="concept-title">Value is always relative, never absolute</div>
+          <div class="concept-text">The same $80,000 refrigeration system is "too expensive" to a procurement officer without context and "an obvious investment" to a CFO who sees $120,000 in energy and maintenance savings over five years. Value only exists in relation to the pain it removes and the gains it enables — for a specific person.</div>
+        </div>
+      </div>
+      <div class="concept-row">
+        <div class="concept-num">02</div>
+        <div>
+          <div class="concept-title">Buying committees rarely align — and that's your opportunity</div>
+          <div class="concept-text">In B2B home appliance sales, average purchase decisions involve 4 to 7 internal stakeholders. Each brings a different agenda. Most salespeople speak only to the gatekeeper (procurement). The top performers build multi-threaded relationships, delivering tailored messages that give each stakeholder a reason to champion the deal internally.</div>
+        </div>
+      </div>
+      <div class="concept-row">
+        <div class="concept-num">03</div>
+        <div>
+          <div class="concept-title">Features tell; outcomes sell</div>
+          <div class="concept-text">A 1,200 RPM spin cycle is a feature. Bed linen dried 35% faster — reducing laundry turnaround and allowing a 200-room hotel to eliminate one outsourced laundry shift — is an outcome. Always translate product specifications into role-specific business outcomes before any stakeholder conversation.</div>
+        </div>
+      </div>
+      <div class="concept-row">
+        <div class="concept-num">04</div>
+        <div>
+          <div class="concept-title">ROI framing must match the stakeholder's time horizon</div>
+          <div class="concept-text">A CFO thinks in fiscal years and capital cycles (3–5 years). An operations manager thinks in quarterly service budgets and weekly downtime incidents. Procurement thinks in contract terms and vendor performance reviews. Mismatching the time horizon creates friction and loses the room.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="card-title-icon">📊</span> The ROI message matrix — core framework</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Stakeholder</th><th>Core motivation</th><th>ROI frame</th><th>Lead message</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CFO</td><td>Capital efficiency</td><td>Payback period, IRR, NPV</td><td>"Positive ROI in 28 months, $240K net savings by year 3."</td></tr>
+            <tr><td>Ops Manager</td><td>Operational continuity</td><td>Uptime %, service ticket volume</td><td>"60% fewer breakdowns, 48hr parts guarantee — no unplanned downtime."</td></tr>
+            <tr><td>Procurement</td><td>Risk reduction</td><td>Warranty, SLA, vendor track record</td><td>"ISO-certified, 5-year parts SLA, zero supply chain incidents in 6 years."</td></tr>
+            <tr><td>Sustainability Lead</td><td>ESG targets</td><td>Energy rating, carbon reduction</td><td>"Reduces Scope 2 emissions 18% — directly supports your 2030 net-zero pledge."</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL E ══ -->
+  <div class="panel" id="panel-E">
+    <div class="panel-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--coral-50)">🏆</div>
+        <div>
+          <div class="section-title">Evidence — Real-world proof that tailored messaging works</div>
+          <div class="section-sub">Case studies and data that reinforce the conceptual principles</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-val">5.4</div><div class="stat-label">avg. stakeholders in a B2B buying decision (Gartner)</div></div>
+        <div class="stat-card"><div class="stat-val">74%</div><div class="stat-label">of buyers choose the rep who first frames value to their role</div></div>
+        <div class="stat-card"><div class="stat-val">3×</div><div class="stat-label">higher close rate when messaging is multi-threaded across stakeholders</div></div>
+      </div>
+
+      <div class="case-study">
+        <div class="cs-label">Case Study · Hotel Group · 340 rooms · Southeast Asia</div>
+        <div class="cs-title">Challenge: Reducing laundry operating costs across 4 properties</div>
+        <div class="cs-body">The sales rep initially pitched energy-efficient commercial washers to procurement using a spec sheet. After three months of stalling, they reengaged with separate one-page briefs for the CFO (payback period, cumulative energy savings) and the Ops Director (cycle time reduction, reduced maintenance hours). The CFO brief unlocked budget approval within two weeks. The Ops Director became an internal champion, accelerating sign-off across all four properties.</div>
+        <span class="cs-result">Result: $186,000 deal closed in 6 weeks after messaging pivot</span>
+      </div>
+
+      <div class="case-study">
+        <div class="cs-label">Case Study · Property Management Company · 1,200 units · B2B Appliance Fleet</div>
+        <div class="cs-title">Challenge: Upgrading kitchen appliance fleet across residential portfolio</div>
+        <div class="cs-body">A commercial appliance distributor was losing to a lower-priced competitor. Instead of competing on price, the rep built a 5-year TCO model comparing appliance failure rates, tenant complaint volumes, and service call costs. Presented to the CFO, the model showed the competitor's lower-cost units would cost $90,000 more over 5 years due to higher failure rates. Simultaneously, the rep sent the Operations Manager a reliability scorecard. Both stakeholders arrived at the vendor selection meeting aligned.</div>
+        <span class="cs-result">Result: Won 1,200-unit contract at a 12% price premium over the competitor</span>
+      </div>
+
+      <div class="case-study">
+        <div class="cs-label">Case Study · Hospital Network · Procurement + ESG Stakeholders</div>
+        <div class="cs-title">Challenge: Replacing aging commercial refrigeration in 8 hospital kitchens</div>
+        <div class="cs-body">A new sustainability officer joined the buying committee mid-process. The rep quickly adapted, creating a third message layer: an energy impact summary showing the new units would cut the hospital's Scope 2 emissions by 14% — directly contributing to their published 2030 carbon targets. This gave the sustainability officer a reason to actively support rather than slow down the proposal.</div>
+        <span class="cs-result">Result: Deal accelerated by 6 weeks; sustainability officer became internal sponsor</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL R ══ -->
+  <div class="panel" id="panel-R">
+    <div class="panel-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--purple-50)">🔖</div>
+        <div>
+          <div class="section-title">Reference — Key facts, formulas &amp; quick-recall cards</div>
+          <div class="section-sub">Click any card to reveal the answer. Use for spaced repetition practice.</div>
+        </div>
+      </div>
+
+      <div class="flash-grid">
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">What is the payback period formula used in CFO messaging?</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">Payback Period = Total Investment ÷ Annual Savings (energy + maintenance + productivity). Express in months for clarity: a $60K investment with $26K annual savings = 27.7-month payback.</div>
+        </div>
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">What does MTBF stand for and why does it matter to an Ops Manager?</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">Mean Time Between Failures. Higher MTBF = fewer breakdowns per year. Moving from 2.1 failures/unit/year to 0.8 across 50 units means ~65 fewer service incidents annually.</div>
+        </div>
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">Name the 3 types of pain in B2B appliance sales discovery.</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">1. Financial pain (cost overruns, high energy bills, poor TCO). 2. Operational pain (downtime, service calls, inefficient cycles). 3. Reputational pain (ESG non-compliance, tenant/guest complaints, regulatory risk).</div>
+        </div>
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">What is TCO and which two components are most commonly underestimated?</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">Total Cost of Ownership = Purchase price + Energy costs + Maintenance + Downtime costs + Disposal. Most underestimated: energy costs over time and unplanned downtime (labor + lost revenue impact).</div>
+        </div>
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">What is the average number of stakeholders in a B2B enterprise appliance deal?</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">5.4 stakeholders on average (Gartner). In large hospitality or property management deals this rises to 7+. Each stakeholder needs a distinct value message tied to their KPI.</div>
+        </div>
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">What is the one-sentence rule for a value proposition headline?</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">[Product] helps [stakeholder role] achieve [specific outcome] by [mechanism], resulting in [measurable benefit]. E.g. "Our commercial washer helps hotel ops teams reduce laundry cycle time 40%, cutting outsourced laundry costs by $28,000 per year."</div>
+        </div>
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">What does Scope 2 emissions mean and which stakeholder cares most?</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">Scope 2 = indirect emissions from purchased electricity. Energy-efficient appliances directly reduce Scope 2 output. Most relevant to sustainability officers and CFOs at companies with published net-zero commitments.</div>
+        </div>
+        <div class="flash" onclick="toggleFlash(this)">
+          <div class="flash-q">What is multi-threading in B2B sales and why does it triple close rates?</div>
+          <div class="flash-hint">Click to reveal ↓</div>
+          <div class="flash-a">Multi-threading = building relationships with multiple stakeholders simultaneously. It ensures internal champions at every level, reduces single-point-of-failure risk, and accelerates consensus — increasing close rates 3× vs. single-contact deals.</div>
+        </div>
+      </div>
+
+      <hr class="print-divider">
+
+      <div class="card" style="margin-top:1rem">
+        <div class="card-title"><span class="card-title-icon">📄</span> Quick-reference: objection responses by stakeholder</div>
+        <table class="data-table">
+          <thead><tr><th>Stakeholder</th><th>Objection</th><th>Response anchor</th></tr></thead>
+          <tbody>
+            <tr><td>CFO</td><td>"The upfront cost is too high."</td><td>Reframe to 5-year TCO. Show cumulative savings outpace initial investment by month 28.</td></tr>
+            <tr><td>Ops Manager</td><td>"Our current units still work fine."</td><td>Quantify hidden cost: average 2.1 service calls per unit/year × labor + parts = $X already spent.</td></tr>
+            <tr><td>Procurement</td><td>"We have a preferred vendor."</td><td>Ask to run a vendor benchmark on MTBF, SLA adherence, and ESG rating. Compete on verifiable data.</td></tr>
+            <tr><td>End user</td><td>"New equipment always has teething problems."</td><td>Share on-site installation timeline, training package, and 90-day dedicated support commitment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ Message copied to clipboard</div>
+
+<script>
+/* ── Tab navigation ── */
+const TABS = ['P','A','C','E','R'];
+const PROG = {P:20,A:40,C:60,E:80,R:100};
+const PROG_LABELS = {P:'Module 1 of 5 — Procedural',A:'Module 2 of 5 — Analogous',C:'Module 3 of 5 — Conceptual',E:'Module 4 of 5 — Evidence',R:'Module 5 of 5 — Reference'};
+
+function showTab(id, btn) {
+  TABS.forEach(t => {
+    document.getElementById('panel-'+t).classList.remove('active');
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('prog-fill').style.width = PROG[id] + '%';
+  document.getElementById('prog-label').textContent = PROG_LABELS[id];
+  document.getElementById('prog-pct').textContent = PROG[id] + '%';
+}
+
+/* ── Flash cards ── */
+function toggleFlash(el) {
+  const a = el.querySelector('.flash-a');
+  const h = el.querySelector('.flash-hint');
+  a.classList.toggle('show');
+  h.textContent = a.classList.contains('show') ? 'Click to hide ↑' : 'Click to reveal ↓';
+}
+
+/* ── Worksheet state ── */
+let ws = { stakeholder: null, pain: null };
+
+const STAKEHOLDERS = {
+  cfo: { label:'CFO', name:'Chief Financial Officer', color:'var(--blue-600)', bg:'var(--blue-50)' },
+  ops: { label:'OPS', name:'Operations / Facilities Manager', color:'var(--green-600)', bg:'var(--green-50)' },
+  proc: { label:'PRO', name:'Procurement Officer', color:'var(--amber-600)', bg:'var(--amber-50)' },
+  esg: { label:'ESG', name:'Sustainability / ESG Lead', color:'var(--green-600)', bg:'var(--green-50)' }
+};
+
+const PAINS = {
+  cfo: [
+    'High total cost of ownership on existing appliance fleet',
+    'Energy costs growing faster than revenue per property',
+    'Budget overruns due to unplanned equipment replacements',
+    'Difficulty justifying capital expenditure to the board'
+  ],
+  ops: [
+    'Frequent equipment breakdowns disrupting daily operations',
+    'High volume of service call-outs increasing labor costs',
+    'Long parts lead times causing extended downtime',
+    'Staff spending excessive time on appliance-related complaints'
+  ],
+  proc: [
+    'Vendor reliability concerns and inconsistent SLA delivery',
+    'Compliance gaps with ISO / safety certification requirements',
+    'Poor warranty terms and lack of clear escalation process',
+    'Difficulty comparing vendor bids on a fair, like-for-like basis'
+  ],
+  esg: [
+    'Energy consumption not aligned with Scope 2 reduction targets',
+    'Current appliances not meeting ESG reporting requirements',
+    'Need to demonstrate sustainability progress to stakeholders',
+    'Regulatory pressure around energy labeling and efficiency ratings'
+  ]
+};
+
+const HINTS = {
+  cfo: {
+    outcome: '💡 Think in financial terms — cost reduction, capital efficiency, or savings. E.g. "reduce total appliance operating cost by 22%"',
+    metric: '💡 Use $, %, or payback months. E.g. "$42,000 annual savings" or "28-month payback period"',
+    objection: '💡 Common CFO objection: "The upfront cost is too high." Respond by anchoring to 5-year TCO, not purchase price.'
+  },
+  ops: {
+    outcome: '💡 Think in reliability and time — reduced downtime, fewer service calls. E.g. "reduce unplanned downtime by 60%"',
+    metric: '💡 Use MTBF, service ticket volume, or uptime %. E.g. "from 2.1 failures/unit/year to 0.7"',
+    objection: '💡 Common OPS objection: "Our current units still work fine." Quantify the hidden cost of aging units using your service call data.'
+  },
+  proc: {
+    outcome: '💡 Think in risk and compliance — certification, SLA terms, vendor track record. E.g. "eliminate vendor compliance gaps"',
+    metric: '💡 Use SLA adherence %, warranty years, or incident count. E.g. "zero supply chain failures across 6 years"',
+    objection: '💡 Common procurement objection: "We already have a preferred vendor." Offer a vendor scorecard benchmarking MTBF and SLA data.'
+  },
+  esg: {
+    outcome: '💡 Think in carbon, energy, and reporting — Scope 2 reduction, energy rating. E.g. "reduce Scope 2 emissions from appliance fleet by 18%"',
+    metric: '💡 Use kWh saved, CO₂ reduction, or energy star tier. E.g. "saves 320,000 kWh/year across 8 properties"',
+    objection: '💡 Common ESG objection: "How do we verify the emissions reduction?" Offer a post-installation energy audit and quarterly reporting dashboard.'
+  }
+};
+
+const OUTCOME_PLACEHOLDERS = {
+  cfo: 'e.g. Reduce total appliance operating cost by 22% over 5 years',
+  ops: 'e.g. Reduce unplanned downtime events by 60% within the first year',
+  proc: 'e.g. Achieve full ISO compliance and SLA coverage from day one',
+  esg: 'e.g. Reduce Scope 2 emissions from appliance fleet by 18% annually'
+};
+
+const METRIC_PLACEHOLDERS = {
+  cfo: 'e.g. $42,000 annual savings / 28-month payback',
+  ops: 'e.g. From 2.1 to 0.7 failures per unit per year',
+  proc: 'e.g. 5-year parts warranty, 48-hour SLA, ISO 9001 certified',
+  esg: 'e.g. Saves 320,000 kWh/year — equivalent to 68 tonnes CO₂'
+};
+
+function selectStakeholder(id, el) {
+  document.querySelectorAll('.sh-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  ws.stakeholder = id;
+  document.getElementById('btn-s1-next').disabled = false;
+}
+
+function buildPainList() {
+  const list = document.getElementById('pain-list');
+  list.innerHTML = '';
+  const pains = PAINS[ws.stakeholder];
+  pains.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'pain-option';
+    div.innerHTML = `<div class="pain-radio"><div class="pain-dot"></div></div><span class="pain-text">${p}</span>`;
+    div.onclick = function() {
+      document.querySelectorAll('.pain-option').forEach(o => o.classList.remove('selected'));
+      this.classList.add('selected');
+      ws.pain = p;
+      document.getElementById('btn-s2-next').disabled = false;
+    };
+    list.appendChild(div);
+  });
+  ws.pain = null;
+  document.getElementById('btn-s2-next').disabled = true;
+}
+
+function populateMessageHints() {
+  const h = HINTS[ws.stakeholder];
+  document.getElementById('hint-outcome').innerHTML = `<span>💡</span> ${h.outcome.replace('💡 ','')}`;
+  document.getElementById('hint-metric').innerHTML = `<span>💡</span> ${h.metric.replace('💡 ','')}`;
+  document.getElementById('hint-objection').innerHTML = `<span>💡</span> ${h.objection.replace('💡 ','')}`;
+  document.getElementById('f-outcome').placeholder = OUTCOME_PLACEHOLDERS[ws.stakeholder];
+  document.getElementById('f-metric').placeholder = METRIC_PLACEHOLDERS[ws.stakeholder];
+  document.getElementById('f-objection').placeholder = 'e.g. Objection: "..." / Response: "..."';
+  ['f-product','f-outcome','f-metric','f-timeframe','f-proof','f-objection'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  updatePreview();
+}
+
+function goToScreen(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById('ws-s'+i).classList.remove('active');
+    const step = document.getElementById('ws-step-'+i);
+    step.classList.remove('active','done');
+    if (i < n) step.classList.add('done');
+    else if (i === n) step.classList.add('active');
+  });
+  document.getElementById('ws-s'+n).classList.add('active');
+  if (n === 2) buildPainList();
+  if (n === 3) populateMessageHints();
+  if (n === 4) buildOutput();
+}
+
+function updatePreview() { /* lightweight — output built on demand */ }
+
+function buildOutput() {
+  const sh = STAKEHOLDERS[ws.stakeholder];
+  const product = document.getElementById('f-product').value.trim() || '[your appliance/solution]';
+  const outcome = document.getElementById('f-outcome').value.trim() || '[your stated outcome]';
+  const metric = document.getElementById('f-metric').value.trim() || '[your metric]';
+  const timeframe = document.getElementById('f-timeframe').value || '[timeframe]';
+  const proof = document.getElementById('f-proof').value.trim() || '[your proof point]';
+  const objection = document.getElementById('f-objection').value.trim() || 'Not specified.';
+
+  document.getElementById('out-badge').textContent = 'For: ' + sh.name;
+  document.getElementById('out-headline').textContent =
+    `${product} helps your ${sh.name.toLowerCase()} ${outcome}, delivering ${metric} ${timeframe}.`;
+  document.getElementById('out-outcome').textContent = `This solution directly addresses: "${ws.pain}"`;
+  document.getElementById('out-proof').textContent = proof;
+  document.getElementById('out-objection').textContent = objection;
+
+  const tags = document.getElementById('out-tags');
+  tags.innerHTML = '';
+  [sh.label, ws.stakeholder === 'cfo' ? 'TCO Framing' : ws.stakeholder === 'ops' ? 'Reliability Framing' : ws.stakeholder === 'proc' ? 'Risk Framing' : 'ESG Framing', 'B2B Home Appliances'].forEach(t => {
+    const span = document.createElement('span');
+    span.className = 'output-tag';
+    span.textContent = t;
+    tags.appendChild(span);
+  });
+}
+
+function copyMessage() {
+  const headline = document.getElementById('out-headline').textContent;
+  const outcome = document.getElementById('out-outcome').textContent;
+  const proof = document.getElementById('out-proof').textContent;
+  const objection = document.getElementById('out-objection').textContent;
+  const text = `VALUE MESSAGE\n\n${headline}\n\nPain addressed: ${outcome}\nProof point: ${proof}\nObjection & response: ${objection}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  });
+}
+
+function resetWorksheet() {
+  ws = { stakeholder: null, pain: null };
+  document.querySelectorAll('.sh-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('btn-s1-next').disabled = true;
+  goToScreen(1);
+}
+</script>
+</body>
+</html>
